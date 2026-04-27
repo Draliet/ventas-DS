@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodega Vecinal</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Sistema de ventas - Marcelo Cahuana</p>
+        <h1>Bodega Vecinal DS</h1>
+        <p class="subhead">Control de productos, stock y ventas diarias en soles.</p>
+      </div>
+      <div class="date-panel">
+        <span id="fechaActual"></span>
+        <strong id="totalDia">S/ 0.00</strong>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="tool-panel">
+        <div class="panel-title">
+          <h2>Registrar producto</h2>
+          <span>Inventario</span>
+        </div>
+        <form id="productoForm" class="form-grid">
+          <label>
+            Nombre
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Arroz extra kilo" required>
+          </label>
+          <label>
+            Categoría
+            <select id="categoria" name="categoria" required>
+              <option value="Abarrotes">Abarrotes</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Panadería">Panadería</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Lácteos">Lácteos</option>
+            </select>
+          </label>
+          <label>
+            Precio en soles
+            <input id="precio" name="precio" type="number" min="0.1" step="0.1" placeholder="4.50" required>
+          </label>
+          <label>
+            Stock
+            <input id="stock" name="stock" type="number" min="0" step="1" placeholder="20" required>
+          </label>
+          <button type="submit">Guardar producto</button>
+        </form>
+        <p id="productoMensaje" class="message" role="status"></p>
+      </section>
+
+      <section class="tool-panel">
+        <div class="panel-title">
+          <h2>Realizar venta</h2>
+          <span>Caja</span>
+        </div>
+        <form id="ventaForm" class="form-grid">
+          <label>
+            Producto
+            <select id="productoVenta" name="productoVenta" required></select>
+          </label>
+          <label>
+            Cantidad
+            <input id="cantidad" name="cantidad" type="number" min="1" step="1" value="1" required>
+          </label>
+          <label>
+            Comprobante
+            <select id="comprobante" name="comprobante" required>
+              <option value="Boleta">Boleta</option>
+              <option value="Factura">Factura</option>
+            </select>
+          </label>
+          <label>
+            DNI o RUC
+            <input id="documento" name="documento" type="text" inputmode="numeric" placeholder="Opcional">
+          </label>
+          <button type="submit">Cobrar</button>
+        </form>
+        <p id="ventaMensaje" class="message" role="status"></p>
+      </section>
+
+      <section class="wide-panel">
+        <div class="table-header">
+          <div>
+            <h2>Productos disponibles</h2>
+            <p>Precios finales con IGV incluido.</p>
+          </div>
+          <input id="buscar" type="search" placeholder="Buscar producto">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="productosTabla"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wide-panel">
+        <div class="table-header">
+          <div>
+            <h2>Ventas recientes</h2>
+            <p>Resumen de caja para atención diaria.</p>
+          </div>
+          <button id="reiniciarDemo" class="secondary-button" type="button">Restaurar datos</button>
+        </div>
+        <div id="ventasLista" class="sales-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
